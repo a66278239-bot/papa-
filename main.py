@@ -1,16 +1,48 @@
-# This is a sample Python script.
+def calculator():
+    while True:
+        print("\nВведите 'q' для выхода.")
+        a_input = input("Первое число: ")
+        if a_input.lower() == "q":
+            break
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+        op = input("Операция (+, -, *, /, **, %): ")
+        if op.lower() == "q":
+            break
+
+        b_input = input("Второе число: ")
+        if b_input.lower() == "q":
+            break
+
+        try:
+            a = float(a_input)
+            b = float(b_input)
+
+            if op == "+":
+                result = a + b
+            elif op == "-":
+                result = a - b
+            elif op == "*":
+                result = a * b
+            elif op == "/":
+                if b == 0:
+                    print("Ошибка: деление на ноль.")
+                    continue
+                result = a / b
+            elif op == "**":
+                result = a**b
+            elif op == "%":
+                if b == 0:
+                    print("Ошибка: деление на ноль.")
+                    continue
+                result = a % b
+            else:
+                print("Неизвестная операция.")
+                continue
+
+            print(f"Результат: {result}")
+        except ValueError:
+            print("Ошибка: введите корректные числа.")
 
 
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if __name__ == "__main__":
+    calculator()
